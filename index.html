@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayton Prototype | Prototype and Obsolete Replacement Parts</title>
+<meta name="description" content="Dayton Prototype turns broken, discontinued, and one-off parts into finished drawings and fabricated replacements. Send a sample, photos, or CAD. Southwest Ohio.">
+<link rel="canonical" href="https://www.daytonprototype.com/">
+<style>
+  :root {
+    --ink: #17212b;
+    --steel: #24364a;
+    --steel-2: #31485f;
+    --paper: #f5f3ee;
+    --card: #ffffff;
+    --line: #d9d5cb;
+    --muted: #5b6672;
+    --accent: #c8501e;
+    --accent-dark: #a23f15;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--accent-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  header.top {
+    background: var(--steel);
+    color: #fff;
+    position: sticky; top: 0; z-index: 10;
+    border-bottom: 3px solid var(--accent);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 1.02rem; color: #fff; text-decoration: none; }
+  .brand span { color: #f0a47f; }
+  nav a { color: #dfe6ee; text-decoration: none; margin-left: 20px; font-size: .95rem; }
+  nav a:hover { color: #fff; text-decoration: underline; }
+  @media (max-width: 700px) { nav a.opt { display: none; } }
+
+  .hero {
+    background:
+      linear-gradient(rgba(36,54,74,.94), rgba(36,54,74,.94)),
+      repeating-linear-gradient(0deg, transparent 0 27px, rgba(255,255,255,.35) 27px 28px),
+      repeating-linear-gradient(90deg, transparent 0 27px, rgba(255,255,255,.35) 27px 28px);
+    color: #fff;
+    padding: 64px 0 60px;
+  }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: #f0a47f; font-weight: 600; margin: 0 0 14px; }
+  h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); line-height: 1.12; margin: 0 0 18px; max-width: 17em; font-weight: 700; }
+  .hero p.lead { font-size: 1.14rem; max-width: 38em; color: #dfe6ee; margin: 0 0 28px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 13px 24px; border-radius: 4px; font-weight: 600; border: 2px solid var(--accent);
+  }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn.ghost { background: transparent; border-color: #8fa1b3; color: #fff; margin-left: 10px; }
+  .btn.ghost:hover { border-color: #fff; background: transparent; }
+  @media (max-width: 520px) { .btn.ghost { margin: 12px 0 0; } .btn { display: block; text-align: center; } }
+
+  section { padding: 56px 0; }
+  section.alt { background: #ebe8e0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: 1.7rem; margin: 0 0 8px; line-height: 1.2; }
+  .sub { color: var(--muted); margin: 0 0 30px; max-width: 42em; }
+  h3 { font-size: 1.12rem; margin: 0 0 8px; }
+
+  .grid { display: grid; gap: 18px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 820px) { .g3, .g2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--steel); border-radius: 4px; padding: 22px; }
+  .card p { margin: 0; color: #36424e; }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 820px) { ol.steps { grid-template-columns: 1fr; } }
+  ol.steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 20px; }
+  ol.steps li::before {
+    content: counter(s); display: inline-block; width: 34px; height: 34px; line-height: 34px; text-align: center;
+    background: var(--accent); color: #fff; font-weight: 700; border-radius: 50%; margin-bottom: 10px;
+  }
+  ol.steps p { margin: 0; color: #36424e; font-size: .97rem; }
+
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 7px; }
+  .yes { border-top-color: #2f6b4a; }
+  .no { border-top-color: var(--accent); }
+
+  .quote {
+    background: var(--steel); color: #fff; border-radius: 6px; padding: 30px;
+  }
+  .quote h2 { color: #fff; }
+  .quote p { color: #dfe6ee; }
+  .quote ul { color: #dfe6ee; }
+  .quote .btn { margin-top: 10px; }
+  .note { font-size: .92rem; color: #b9c5d1; margin-top: 16px; }
+
+  .about { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 820px) { .about { grid-template-columns: 1fr; } }
+  .facts { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 20px; }
+  .facts dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 12px; }
+  .facts dt:first-child { margin-top: 0; }
+  .facts dd { margin: 2px 0 0; font-weight: 600; }
+
+  address { font-style: normal; }
+  .contact-line { margin: 0 0 8px; }
+  .hidden { display: none !important; }
+
+  footer { background: var(--ink); color: #aab4bf; padding: 30px 0; font-size: .88rem; }
+  footer p { margin: 0 0 8px; max-width: 60em; }
+  footer strong { color: #e4e9ee; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Dayton <span>Prototype</span></a>
+    <nav>
+      <a class="opt" href="#services">Services</a>
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#about">About</a>
+      <a href="#quote">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Southwest Ohio &middot; Engineer-led &middot; By mail, upload, and phone</p>
+    <h1>Broken part, no drawing, no longer made? We get it remade.</h1>
+    <p class="lead">Dayton Prototype is a clearing house for prototype parts and obsolete replacement parts. Send a sample, photos, or CAD. A licensed Professional Engineer turns it into a finished model and drawing, then places the fabrication with a machine shop suited to the job.</p>
+    <a class="btn" href="#quote">Request a quote</a>
+    <a class="btn ghost" href="#how">See how it works</a>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="sub">Three services, used alone or together.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Obsolete replacement parts</h3>
+        <p>The manufacturer is gone or no longer supports the machine. We work from your worn or broken part to produce a replacement that fits the same mounting points and does the same job.</p>
+      </div>
+      <div class="card">
+        <h3>Prototype parts</h3>
+        <p>You have a design, a sketch, or a CAD file and need one part or a short run. We check it for manufacturability, complete the drawing, and have it made.</p>
+      </div>
+      <div class="card">
+        <h3>Drawings and CAD from a sample</h3>
+        <p>You have your own shop and only need the paperwork. We measure the part and deliver a 3D model and a dimensioned drawing with material and tolerances called out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">No site visits are needed. Everything is handled by mail, file upload, phone, and email.</p>
+    <ol class="steps">
+      <li><h3>Send the request</h3><p>Email photos, any CAD or sketches, a description of what the part does, and your deadline. Mail the sample part if there is no drawing.</p></li>
+      <li><h3>Review and quote</h3><p>We tell you whether the part is one we can take, how it would be made, and what the engineering and fabrication will cost.</p></li>
+      <li><h3>Model and drawing</h3><p>We build the CAD model and drawing and specify the material. You approve the drawing before anything is cut.</p></li>
+      <li><h3>Fabrication</h3><p>The job goes to a machine shop matched to the part, with heat treating and inspection arranged where the part calls for them. Finished parts ship to you.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="parts">
+  <div class="wrap">
+    <h2>Parts we take, and parts we don't</h2>
+    <p class="sub">Knowing this up front saves you time.</p>
+    <div class="grid g2">
+      <div class="card yes">
+        <h3>Good fits</h3>
+        <ul class="plain">
+          <li>Brackets, levers, handles, and bearing caps</li>
+          <li>Shafts, bushings, spacers, and pulleys</li>
+          <li>Covers and small housings</li>
+          <li>Cracked cast iron parts remade from solid bar</li>
+          <li>Plastic knobs, clips, covers, and light-duty parts</li>
+          <li>Gears: identification and a complete drawing, with fabrication quoted case by case</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>Work we decline</h3>
+        <ul class="plain">
+          <li>Export-controlled or ITAR items. Please do not send controlled files.</li>
+          <li>Flight-critical aircraft parts</li>
+          <li>Brake, steering, lifting, and load-rated parts</li>
+          <li>Pressure-holding parts such as boiler and pressure vessel components</li>
+          <li>Parts still protected by a patent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="quote">
+  <div class="wrap">
+    <div class="quote">
+      <h2>Request a quote</h2>
+      <p>Send one email with as much of the following as you have:</p>
+      <ul class="plain">
+        <li>Photos of the part from several sides, with a ruler or tape in the picture</li>
+        <li>CAD files, sketches, or old drawings</li>
+        <li>The machine make and model, and what the part does</li>
+        <li>How the old part failed, if it did</li>
+        <li>Quantity and the date you need it</li>
+      </ul>
+      <a class="btn" data-email-btn href="#contact">Email your request</a>
+      <p class="note">Your files are used only to quote and make your part and are shared only with the shop doing the work.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>Who does the engineering</h2>
+    <p class="sub">One person is responsible for every drawing that leaves here.</p>
+    <div class="about">
+      <div>
+        <p>Dayton Prototype is run by <strong>Herbert Roberts, P.E.</strong>, a mechanical engineer with more than three decades in aviation research and development and a background in materials engineering and failure analysis.</p>
+        <p>That matters for replacement parts. A broken part tells you how it failed. Reading that correctly decides whether the new part should be a straight copy, a stronger material, or a changed shape, and it keeps you from paying for a part that will break the same way.</p>
+        <p>Fabrication is done by independent machine shops chosen for the type of part, with heat treating and inspection sources brought in when needed.</p>
+      </div>
+      <dl class="facts">
+        <dt>License</dt><dd>Professional Engineer, Ohio and Kentucky</dd>
+        <dt>Experience</dt><dd>32 years in aviation R&amp;D</dd>
+        <dt>Patents</dt><dd>Inventor on 66 U.S. patents</dd>
+        <dt>Based in</dt><dd>Southwest Ohio</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">Email is the fastest way to start. Sample parts can be mailed by U.S. Postal Service to the address below.</p>
+    <address>
+      <p class="contact-line"><strong>Dayton Prototype</strong></p>
+      <p class="contact-line">PO Box 48<br>Monroe, OH 45050</p>
+      <p class="contact-line" data-email-line>Email: <a data-email-link href="#"></a></p>
+      <p class="contact-line" data-phone-line>Phone: <a data-phone-link href="#"></a></p>
+    </address>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Terms in brief.</strong> Parts are made to the sample and information the customer supplies. The customer approves the drawing before fabrication. Replacement parts are described by the equipment they fit; no affiliation with the original manufacturer is implied.</p>
+    <p>&copy; <span id="yr"></span> Dayton Prototype. Monroe, Ohio.</p>
+  </div>
+</footer>
+
+<script>
+  // ---- Contact details: edit these two lines only ----
+  var CONTACT = {
+    email: "",   // e.g. "quotes@daytonprototype.com"
+    phone: ""    // e.g. "(513) 555-0100"
+  };
+  // ----------------------------------------------------
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  var subject = encodeURIComponent("Part request");
+  var body = encodeURIComponent(
+    "Machine make and model:\nWhat the part does:\nHow it failed (if it did):\nQuantity:\nNeeded by:\n\nPhotos and files are attached."
+  );
+
+  if (CONTACT.email) {
+    var mail = "mailto:" + CONTACT.email + "?subject=" + subject + "&body=" + body;
+    document.querySelectorAll("[data-email-btn]").forEach(function (a) { a.href = mail; });
+    document.querySelectorAll("[data-email-link]").forEach(function (a) { a.href = mail; a.textContent = CONTACT.email; });
+  } else {
+    document.querySelectorAll("[data-email-line]").forEach(function (el) { el.classList.add("hidden"); });
+  }
+
+  if (CONTACT.phone) {
+    var digits = CONTACT.phone.replace(/\D/g, "");
+    document.querySelectorAll("[data-phone-link]").forEach(function (a) { a.href = "tel:+1" + digits; a.textContent = CONTACT.phone; });
+  } else {
+    document.querySelectorAll("[data-phone-line]").forEach(function (el) { el.classList.add("hidden"); });
+  }
+</script>
+</body>
+</html>
